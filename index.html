@@ -5,7 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nonstop Advokát</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ===== PARAGRAPH CARDS ===== */
+.parCard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.parCard:hover { border-color: var(--accent); }
+
+.parHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.parHeader:hover { background: var(--bg2); }
+
+.parNum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg2);
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  min-width: 64px;
+  text-align: center;
+}
+
+.parName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.parSazba {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.parOdstCount {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--bg2);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.parArrow {
+  font-size: 11px;
+  color: var(--text3);
+  transition: transform 0.2s;
+}
+
+.parBody {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.parOdst {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.parOdst:last-of-type { border-bottom: none; }
+
+.parOdstNum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-top: 2px;
+  min-width: 50px;
+}
+
+.parOdstContent { flex: 1; }
+
+.parOdstText {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+.parOdstSazba {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(44,62,45,0.08);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+body.dark .parOdstSazba { background: rgba(74,103,65,0.2); }
 
 :root {
   --bg: #F5F0E8;
@@ -38,6 +145,7 @@ body {
   color: var(--text);
   min-height: 100vh;
   font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ===== LOGIN ===== */
@@ -59,7 +167,7 @@ body {
 }
 
 .loginLogo {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Syne', sans-serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--accent);
@@ -125,11 +233,12 @@ body {
 }
 
 .sidebarLogo .name {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
   color: white;
   line-height: 1.2;
+  letter-spacing: -0.3px;
 }
 
 .sidebarLogo .sub {
@@ -223,7 +332,7 @@ body {
 }
 
 .topBarTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Syne', sans-serif;
   font-size: 20px;
   font-weight: 600;
   flex: 1;
@@ -262,7 +371,7 @@ body {
 }
 
 .cardTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Syne', sans-serif;
   font-size: 16px;
   font-weight: 600;
   margin-bottom: 16px;
@@ -283,7 +392,7 @@ body {
 }
 
 .statNum {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Syne', sans-serif;
   font-size: 36px;
   font-weight: 700;
   color: var(--accent);
@@ -351,7 +460,7 @@ body {
 .clientAvatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .clientName {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Syne', sans-serif;
   font-size: 15px;
   font-weight: 600;
 }
@@ -459,7 +568,7 @@ body {
 }
 
 .modalTitle {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Syne', sans-serif;
   font-size: 20px;
   font-weight: 600;
 }
@@ -1396,8 +1505,12 @@ body.dark {
           <input type="text" class="formInput" id="cas-ref" placeholder="SP. ZN.">
         </div>
         <div class="formGroup">
-          <label class="formLabel">Obvinění (§ TZ)</label>
-          <input type="text" class="formInput" id="cas-charge" placeholder="§ 205 TZ - Krádež">
+          <label class="formLabel">Obvinění (§ TZ) — vyberte nebo napište</label>
+          <div style="display:flex;gap:8px;margin-bottom:6px;">
+            <input type="text" class="formInput" id="cas-charge" placeholder="§ 205 TZ — Krádež" style="flex:1;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openParSelector()" style="white-space:nowrap;">📚 Vybrat §</button>
+          </div>
+          <div id="selectedParagraphs" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
         </div>
         <div class="formGroup">
           <label class="formLabel">Status</label>
@@ -2034,7 +2147,7 @@ function renderClientDetail() {
       <div style="display:flex;gap:20px;align-items:flex-start;">
         <div class="clientAvatar" style="width:64px;height:64px;font-size:26px;">${c.photo ? `<img src="${c.photo}">` : c.first[0]}</div>
         <div style="flex:1">
-          <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;">${c.first} ${c.last}</div>
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;">${c.first} ${c.last}</div>
           <div style="color:var(--text2);font-size:13px;margin-top:4px;">
             ${c.dob ? '📅 ' + formatDate(c.dob) + ' &nbsp;' : ''}
             ${c.phone ? '📞 ' + c.phone + ' &nbsp;' : ''}
@@ -2306,7 +2419,7 @@ function renderCaseDetail() {
     <div class="caseHeader">
       <div class="flexBetween mb8">
         <div>
-          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;">${cas.name}</div>
+          <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;">${cas.name}</div>
           <div style="color:var(--text2);font-size:13px;margin-top:4px;">
             ${client ? `👤 ${client.first} ${client.last}` : ''} &nbsp;
             ${cas.ref ? `📋 ${cas.ref}` : ''}
@@ -2658,6 +2771,8 @@ function closeModal(name) {
 }
 
 function openNewCaseModal(clientId) {
+  _casCharges = _casCharges || [];
+  _casCharges.length = 0;
   const sel = document.getElementById('cas-client');
   if (DB.clients.length === 0) {
     notify('Nejprve přidejte klienta');
@@ -2679,6 +2794,7 @@ function openNewCaseModal(clientId) {
   btn.textContent = '💾 Uložit případ';
   btn.onclick = saveNewCase;
   openModal('newCase');
+  setTimeout(() => { if (typeof renderSelectedParagraphs === 'function') renderSelectedParagraphs(); }, 50);
 }
 
 function openAddDocModal() {
@@ -3508,77 +3624,372 @@ function deleteFinance(id) {
 }
 
 // ===== PARAGRAPHS =====
-const PARAGRAPHS = [
-  { par: '§ 140', name: 'Vražda', sazba: '10–18 let, doživotí', znaky: 'Úmyslné usmrcení jiného', notes: 'Kvalifikovaná: zvláště surovým způsobem, více osob, opakovaně' },
-  { par: '§ 141', name: 'Zabití', sazba: '3–10 let', znaky: 'Usmrcení v silném rozrušení, ze strachu, úleku, zmatku nebo omluvitelného hnutí mysli' },
-  { par: '§ 143', name: 'Usmrcení z nedbalosti', sazba: 'až 3 roky', znaky: 'Nedbalostní usmrcení' },
-  { par: '§ 145', name: 'Těžké ublížení na zdraví', sazba: '3–10 let', znaky: 'Úmyslné způsobení těžké újmy na zdraví' },
-  { par: '§ 146', name: 'Ublížení na zdraví', sazba: 'až 2 roky', znaky: 'Úmyslné ublížení na zdraví' },
-  { par: '§ 168', name: 'Obchodování s lidmi', sazba: '2–10 let', znaky: 'Nucení k práci, prostituci, odběr orgánů' },
-  { par: '§ 173', name: 'Loupež', sazba: '2–10 let', znaky: 'Násilí nebo pohrůžka násilí za účelem zmocnění se cizí věci' },
-  { par: '§ 175', name: 'Vydírání', sazba: '6 měs.–4 roky', znaky: 'Pohrůžka násilí nebo jiné těžké újmy' },
-  { par: '§ 176', name: 'Únos', sazba: '2–8 let', znaky: 'Zmocnění se osoby' },
-  { par: '§ 185', name: 'Znásilnění', sazba: '6 měs.–10 let', znaky: 'Donucení k pohlavnímu styku násilím nebo pohrůžkou' },
-  { par: '§ 198', name: 'Týrání osoby ve společném obydlí', sazba: '6 měs.–4 roky', znaky: 'Tělesné nebo duševní týrání' },
-  { par: '§ 205', name: 'Krádež', sazba: 'až 2 roky (základní)', znaky: 'Přisvojení cizí věci zmocněním' },
-  { par: '§ 206', name: 'Zpronevěra', sazba: 'až 2 roky (základní)', znaky: 'Přisvojení cizí věci svěřené' },
-  { par: '§ 209', name: 'Podvod', sazba: 'až 2 roky (základní)', znaky: 'Uvedení v omyl za účelem obohacení' },
-  { par: '§ 211', name: 'Úvěrový podvod', sazba: 'až 2 roky (základní)', znaky: 'Nepravdivé údaje pro získání úvěru' },
-  { par: '§ 213', name: 'Lichva', sazba: 'až 2 roky', znaky: 'Nepřiměřené plnění zneužitím tísně' },
-  { par: '§ 216', name: 'Legalizace výnosů z trestné činnosti', sazba: 'až 8 let', znaky: 'Praní špinavých peněz' },
-  { par: '§ 220', name: 'Porušení povinnosti při správě cizího majetku', sazba: 'až 2 roky', znaky: 'Způsobení škody na spravovaném majetku' },
-  { par: '§ 228', name: 'Poškození cizí věci', sazba: 'až 1 rok', znaky: 'Úmyslné poškození nebo zničení věci' },
-  { par: '§ 240', name: 'Zkrácení daně', sazba: 'až 3 roky (základní)', znaky: 'Zkrácení daně nebo jiného povinného plnění' },
-  { par: '§ 283', name: 'Nedovolená výroba drog', sazba: '1–5 let', znaky: 'Neoprávněná výroba, dovoz, prodej OPL' },
-  { par: '§ 289', name: 'Přechovávání drog', sazba: 'až 1 rok', znaky: 'Neoprávněné přechovávání OPL pro vlastní potřebu' },
-  { par: '§ 297', name: 'Nedovolené ozbrojování', sazba: 'až 2 roky', znaky: 'Neoprávněné držení zbraně' },
-  { par: '§ 317', name: 'Ohrožení bezpečnosti vzdušného dopravního prostředku', sazba: '5–12 let', znaky: 'Únos letadla' },
-  { par: '§ 325', name: 'Útok na veřejného činitele', sazba: 'až 4 roky', znaky: 'Násilí nebo vyhrožování úřední osobě' },
-  { par: '§ 329', name: 'Zneužití pravomoci úřední osoby', sazba: '1–5 let', znaky: 'Výkon pravomoci v rozporu se zákonem' },
-  { par: '§ 331', name: 'Přijetí úplatku', sazba: 'až 3 roky', znaky: 'Žádost nebo přijetí úplatku' },
-  { par: '§ 332', name: 'Podplácení', sazba: 'až 2 roky', znaky: 'Poskytnutí nebo nabídnutí úplatku' },
-  { par: '§ 337', name: 'Maření výkonu úředního rozhodnutí', sazba: 'až 3 roky', znaky: 'Nevykonání soudního rozhodnutí' },
-  { par: '§ 345', name: 'Křivé obvinění', sazba: 'až 2 roky', znaky: 'Lživé udání z trestného činu' },
-  { par: '§ 346', name: 'Křivá výpověď', sazba: '1–5 let', znaky: 'Nepravdivá výpověď před soudem nebo jiným orgánem' },
-  { par: '§ 348', name: 'Padělání a pozměnění veřejné listiny', sazba: 'až 3 roky', znaky: 'Padělání dokumentů' },
-  { par: '§ 353', name: 'Nebezpečné vyhrožování', sazba: 'až 1 rok', znaky: 'Vyhrožování ublížením na zdraví nebo smrtí' },
-  { par: '§ 354', name: 'Nebezpečné pronásledování (stalking)', sazba: 'až 1 rok', znaky: 'Soustavné pronásledování jiné osoby' },
-  { par: '§ 358', name: 'Výtržnictví', sazba: 'až 2 roky', znaky: 'Narušení veřejného pořádku výtržnickým jednáním' },
+// ===== DATABÁZE PARAGRAFŮ — KOMPLETNÍ S ODSTAVCI =====
+const PARAGRAPHS_DB = [
+  { par:'§ 140', num:140, name:'Vražda', kategorie:'Trestné činy proti životu',
+    odstavce:[
+      {od:'1', text:'Kdo jiného úmyslně usmrtí, bude potrestán odnětím svobody na deset až osmnáct let.', sazba:'10–18 let'},
+      {od:'2', text:'Kdo jiného úmyslně usmrtí s rozmyslem nebo po předchozím uvážení, bude potrestán odnětím svobody na dvanáct až dvacet let.', sazba:'12–20 let'},
+      {od:'3', text:'Odnětím svobody na patnáct až dvacet let nebo výjimečným trestem bude pachatel potrestán, spáchá-li čin na dvou nebo více osobách, na těhotné ženě, na dítěti mladším 15 let, zvlášť surovým způsobem, v úmyslu získat majetkový prospěch nebo opětovně.', sazba:'15–20 let nebo výjimečný trest'}
+    ]
+  },
+  { par:'§ 141', num:141, name:'Zabití', kategorie:'Trestné činy proti životu',
+    odstavce:[
+      {od:'1', text:'Kdo jiného úmyslně usmrtí v silném rozrušení ze strachu, úleku, zmatku nebo jiného omluvitelného hnutí mysli anebo v důsledku předchozího zavrženíhodného jednání poškozeného.', sazba:'3–10 let'},
+      {od:'2', text:'Spáchá-li čin na dvou nebo více osobách nebo na těhotné ženě.', sazba:'5–15 let'}
+    ]
+  },
+  { par:'§ 142', num:142, name:'Usmrcení na žádost', kategorie:'Trestné činy proti životu',
+    odstavce:[
+      {od:'1', text:'Kdo ze soucitu usmrtí nevyléčitelně nemocného na jeho vážně míněnou a naléhavou žádost.', sazba:'6 měs.–3 roky'}
+    ]
+  },
+  { par:'§ 143', num:143, name:'Usmrcení z nedbalosti', kategorie:'Trestné činy proti životu',
+    odstavce:[
+      {od:'1', text:'Kdo jinému z nedbalosti způsobí smrt.', sazba:'až 3 roky'},
+      {od:'2', text:'Porušil-li důležitou povinnost vyplývající z jeho zaměstnání, povolání nebo funkce.', sazba:'1–6 let'}
+    ]
+  },
+  { par:'§ 145', num:145, name:'Těžké ublížení na zdraví', kategorie:'Trestné činy proti zdraví',
+    odstavce:[
+      {od:'1', text:'Kdo jinému úmyslně způsobí těžkou újmu na zdraví.', sazba:'3–10 let'},
+      {od:'2', text:'Na dvou nebo více osobách, těhotné ženě, dítěti ml. 15 let, opětovně.', sazba:'5–12 let'},
+      {od:'3', text:'Způsobí-li činem smrt.', sazba:'8–16 let'}
+    ]
+  },
+  { par:'§ 146', num:146, name:'Ublížení na zdraví', kategorie:'Trestné činy proti zdraví',
+    odstavce:[
+      {od:'1', text:'Kdo jinému úmyslně ublíží na zdraví.', sazba:'až 2 roky'},
+      {od:'2', text:'Na těhotné ženě, dítěti ml. 15 let nebo opětovně.', sazba:'6 měs.–4 roky'},
+      {od:'3', text:'Způsobí-li těžkou újmu na zdraví.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 147', num:147, name:'Těžká újma na zdraví z nedbalosti', kategorie:'Trestné činy proti zdraví',
+    odstavce:[
+      {od:'1', text:'Kdo jinému z nedbalosti způsobí těžkou újmu na zdraví.', sazba:'až 2 roky'},
+      {od:'2', text:'Porušil-li důležitou povinnost vyplývající z zaměstnání nebo funkce.', sazba:'6 měs.–4 roky'}
+    ]
+  },
+  { par:'§ 168', num:168, name:'Obchodování s lidmi', kategorie:'Trestné činy proti svobodě',
+    odstavce:[
+      {od:'1', text:'Kdo přiměje, zjedná, dopraví nebo ukryje dítě, aby ho bylo užito k sexuálnímu nebo jinému vykořisťování, otrocké práci nebo jiným formám vykořisťování.', sazba:'2–10 let'},
+      {od:'2', text:'Totéž vůči dospělé osobě za použití násilí, pohrůžky nebo lsti.', sazba:'2–10 let'},
+      {od:'3', text:'Způsobí-li těžkou újmu nebo smrt, nebo spáchá-li čin za účelem značného prospěchu.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 170', num:170, name:'Zbavení osobní svobody', kategorie:'Trestné činy proti svobodě',
+    odstavce:[
+      {od:'1', text:'Kdo jiného bez oprávnění uvězní nebo jinak zbaví osobní svobody.', sazba:'2–8 let'},
+      {od:'2', text:'Na dítěti nebo způsobí-li těžkou újmu nebo smrt.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 173', num:173, name:'Loupež', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo proti jinému užije násilí nebo pohrůžky bezprostředního násilí v úmyslu zmocnit se cizí věci.', sazba:'2–10 let'},
+      {od:'2', text:'Člen organizované skupiny, způsobí-li těžkou újmu nebo škodu velkého rozsahu.', sazba:'5–12 let'},
+      {od:'3', text:'Způsobí-li smrt.', sazba:'8–15 let'}
+    ]
+  },
+  { par:'§ 175', num:175, name:'Vydírání', kategorie:'Trestné činy proti svobodě',
+    odstavce:[
+      {od:'1', text:'Kdo jiného násilím nebo pohrůžkou násilí nutí, aby něco konal, opominul nebo trpěl.', sazba:'6 měs.–4 roky'},
+      {od:'2', text:'Člen org. skupiny, se zbraní, způsobí-li těžkou újmu nebo značnou škodu.', sazba:'2–8 let'},
+      {od:'3', text:'Způsobí-li těžkou újmu, smrt nebo škodu velkého rozsahu.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 178', num:178, name:'Porušení domovní svobody', kategorie:'Trestné činy proti svobodě',
+    odstavce:[
+      {od:'1', text:'Kdo neoprávněně vstoupí do obydlí jiného nebo tam neoprávněně setrvá.', sazba:'až 2 roky'},
+      {od:'2', text:'Vloupá-li se do obydlí nebo spáchá-li čin jako člen organizované skupiny.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Použije-li při činu násilí nebo pohrůžky násilí.', sazba:'1–5 let'}
+    ]
+  },
+  { par:'§ 185', num:185, name:'Znásilnění', kategorie:'Trestné činy proti lidské důstojnosti',
+    odstavce:[
+      {od:'1', text:'Kdo jiného násilím nebo pohrůžkou násilí donutí k pohlavnímu styku, nebo zneužije jeho bezbrannosti.', sazba:'6 měs.–5 let'},
+      {od:'2', text:'Souloží nebo pohlavním stykem srovnatelným se souloží, nebo na dítěti.', sazba:'2–10 let'},
+      {od:'3', text:'Způsobí-li těžkou újmu na zdraví.', sazba:'5–12 let'},
+      {od:'4', text:'Způsobí-li smrt nebo za stavu ohrožení státu.', sazba:'10–18 let'}
+    ]
+  },
+  { par:'§ 198', num:198, name:'Týrání osoby ve společném obydlí', kategorie:'Trestné činy proti rodině',
+    odstavce:[
+      {od:'1', text:'Kdo týrá osobu blízkou nebo jinou osobu žijící s ním ve společném obydlí.', sazba:'6 měs.–4 roky'},
+      {od:'2', text:'Zvlášť surovým způsobem, na dítěti, těhotné ženě nebo způsobí-li těžkou újmu.', sazba:'2–8 let'},
+      {od:'3', text:'Způsobí-li smrt.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 199', num:199, name:'Týrání svěřené osoby', kategorie:'Trestné činy proti rodině',
+    odstavce:[
+      {od:'1', text:'Kdo týrá osobu, která je v jeho péči nebo výchově.', sazba:'1–5 let'},
+      {od:'2', text:'Zvlášť surovým způsobem nebo způsobí-li těžkou újmu.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 205', num:205, name:'Krádež', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo si přisvojí cizí věc tím, že se jí zmocní, a způsobí tak škodu nikoli nepatrnou.', sazba:'až 2 roky'},
+      {od:'2', text:'Člen org. skupiny, recidivista nebo věc kulturní hodnoty.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Způsobí-li větší škodu nebo vloupáním.', sazba:'1–5 let'},
+      {od:'4', text:'Způsobí-li značnou škodu nebo člen org. skupiny působící ve více státech.', sazba:'2–8 let'},
+      {od:'5', text:'Způsobí-li škodu velkého rozsahu.', sazba:'5–10 let'}
+    ]
+  },
+  { par:'§ 206', num:206, name:'Zpronevěra', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo si přisvojí cizí věc nebo jinou majetkovou hodnotu, která mu byla svěřena.', sazba:'až 2 roky'},
+      {od:'2', text:'Člen organizované skupiny.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Způsobí-li větší škodu.', sazba:'1–5 let'},
+      {od:'4', text:'Způsobí-li značnou škodu.', sazba:'2–8 let'},
+      {od:'5', text:'Způsobí-li škodu velkého rozsahu.', sazba:'5–10 let'}
+    ]
+  },
+  { par:'§ 209', num:209, name:'Podvod', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo sebe nebo jiného obohatí tím, že uvede někoho v omyl, využije omylu nebo zamlčí podstatné skutečnosti, a způsobí tak na cizím majetku škodu nikoli nepatrnou.', sazba:'až 2 roky'},
+      {od:'2', text:'Byl-li v posledních třech letech odsouzen nebo potrestán za takový čin.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Způsobí-li větší škodu nebo člen org. skupiny.', sazba:'1–5 let'},
+      {od:'4', text:'Způsobí-li značnou škodu.', sazba:'2–8 let'},
+      {od:'5', text:'Způsobí-li škodu velkého rozsahu.', sazba:'5–10 let'}
+    ]
+  },
+  { par:'§ 211', num:211, name:'Úvěrový podvod', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo při sjednávání úvěrové smlouvy nebo při čerpání úvěru uvede nepravdivé nebo hrubě zkreslené údaje nebo podstatné údaje zamlčí.', sazba:'až 2 roky'},
+      {od:'2', text:'Způsobí-li větší škodu nebo člen org. skupiny.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Způsobí-li značnou škodu.', sazba:'1–5 let'},
+      {od:'4', text:'Způsobí-li škodu velkého rozsahu.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 213', num:213, name:'Lichva', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo zneužívaje něčí rozumové slabosti, tísně, nezkušenosti nebo lehkomyslnosti, dá sobě nebo jinému poskytnout plnění, jehož hodnota je k hodnotě vzájemného plnění v hrubém nepoměru.', sazba:'až 2 roky'},
+      {od:'2', text:'Způsobí-li činem značnou škodu nebo spáchá-li jej jako člen org. skupiny.', sazba:'6 měs.–5 let'}
+    ]
+  },
+  { par:'§ 216', num:216, name:'Legalizace výnosů z trestné činnosti', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo zastírá původ věci nebo majetkové hodnoty získané trestným činem.', sazba:'1–5 let'},
+      {od:'2', text:'Kdo věc získanou trestným činem užívá, drží nebo převede.', sazba:'1–5 let'},
+      {od:'3', text:'Člen org. skupiny nebo věc velkého rozsahu.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 228', num:228, name:'Poškození cizí věci', kategorie:'Trestné činy proti majetku',
+    odstavce:[
+      {od:'1', text:'Kdo zničí, poškodí nebo učiní neupotřebitelnou cizí věc nebo způsobí na ní škodu nikoli nepatrnou.', sazba:'až 1 rok'},
+      {od:'2', text:'Kulturní památka nebo větší škoda.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Značná škoda nebo člen org. skupiny.', sazba:'1–5 let'},
+      {od:'4', text:'Škoda velkého rozsahu.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 240', num:240, name:'Zkrácení daně, poplatku a podobné povinné platby', kategorie:'Trestné činy hospodářské',
+    odstavce:[
+      {od:'1', text:'Kdo ve větším rozsahu zkrátí daň, clo, pojistné nebo jinou povinnou platbu anebo vyláká výhodu na některé z těchto plateb.', sazba:'6 měs.–3 roky'},
+      {od:'2', text:'Nejméně se dvěma osobami nebo větší škoda.', sazba:'2–8 let'},
+      {od:'3', text:'Člen org. skupiny nebo značná škoda.', sazba:'5–10 let'},
+      {od:'4', text:'Škoda velkého rozsahu.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 247', num:247, name:'Porušení povinnosti při správě cizího majetku', kategorie:'Trestné činy hospodářské',
+    odstavce:[
+      {od:'1', text:'Kdo poruší podle zákona mu uloženou nebo smluvně převzatou povinnost opatrovat nebo spravovat cizí majetek, a tím jinému způsobí škodu nikoli malou.', sazba:'až 2 roky'},
+      {od:'2', text:'Větší škoda.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Značná škoda nebo člen org. skupiny.', sazba:'1–5 let'},
+      {od:'4', text:'Škoda velkého rozsahu.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 283', num:283, name:'Nedovolená výroba a nakládání s OPL', kategorie:'Trestné činy proti lidskému zdraví',
+    odstavce:[
+      {od:'1', text:'Kdo neoprávněně vyrobí, doveze, vyveze, nabídne, prodá nebo přechovává omamnou nebo psychotropní látku.', sazba:'1–5 let'},
+      {od:'2', text:'Člen org. skupiny, ve značném rozsahu nebo vůči dítěti.', sazba:'2–10 let'},
+      {od:'3', text:'Ve velkém rozsahu nebo člen org. skupiny působící ve více státech.', sazba:'8–12 let'},
+      {od:'4', text:'Způsobí-li těžkou újmu nebo smrt.', sazba:'10–18 let'}
+    ]
+  },
+  { par:'§ 289', num:289, name:'Přechovávání OPL pro vlastní potřebu', kategorie:'Trestné činy proti lidskému zdraví',
+    odstavce:[
+      {od:'1', text:'Kdo neoprávněně přechovává v množství větším než malém omamnou nebo psychotropní látku.', sazba:'až 1 rok'},
+      {od:'2', text:'Ve větším rozsahu nebo vůči dítěti.', sazba:'až 2 roky'}
+    ]
+  },
+  { par:'§ 297', num:297, name:'Nedovolené ozbrojování', kategorie:'Trestné činy proti veřejnému pořádku',
+    odstavce:[
+      {od:'1', text:'Kdo neoprávněně vyrobí, sobě nebo jinému opatří nebo přechovává zbraň nebo její hlavní součást.', sazba:'až 2 roky'},
+      {od:'2', text:'Ve větším rozsahu nebo člen org. skupiny.', sazba:'1–5 let'}
+    ]
+  },
+  { par:'§ 325', num:325, name:'Útok na orgán veřejné moci', kategorie:'Trestné činy proti pořádku',
+    odstavce:[
+      {od:'1', text:'Kdo užije násilí nebo pohrůžky vůči jinému, aby přiměl úřední osobu k výkonu pravomoci nezákonným způsobem.', sazba:'6 měs.–4 roky'},
+      {od:'2', text:'Člen org. skupiny nebo způsobí-li těžkou újmu.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 329', num:329, name:'Zneužití pravomoci úřední osoby', kategorie:'Trestné činy proti pořádku',
+    odstavce:[
+      {od:'1', text:'Úřední osoba, která v úmyslu způsobit jinému škodu nebo opatřit neoprávněný prospěch vykonává pravomoc způsobem odporujícím zákonu.', sazba:'1–5 let'},
+      {od:'2', text:'Těžká újma, větší škoda nebo prospěch velkého rozsahu.', sazba:'2–10 let'},
+      {od:'3', text:'Těžká újma více osobám, smrt nebo škoda velkého rozsahu.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 331', num:331, name:'Přijetí úplatku', kategorie:'Úplatkářství',
+    odstavce:[
+      {od:'1', text:'Kdo v souvislosti s obstaráváním věcí obecného zájmu pro sebe nebo jiného přijme nebo si dá slíbit úplatek.', sazba:'až 4 roky'},
+      {od:'2', text:'V souvislosti s podnikáním.', sazba:'až 3 roky'},
+      {od:'3', text:'V úmyslu opatřit značný prospěch nebo člen org. skupiny.', sazba:'2–8 let'},
+      {od:'4', text:'V úmyslu opatřit prospěch velkého rozsahu.', sazba:'5–12 let'}
+    ]
+  },
+  { par:'§ 332', num:332, name:'Podplácení', kategorie:'Úplatkářství',
+    odstavce:[
+      {od:'1', text:'Kdo jinému v souvislosti s obstaráváním věcí obecného zájmu poskytne, nabídne nebo slíbí úplatek.', sazba:'až 2 roky'},
+      {od:'2', text:'V úmyslu opatřit značný prospěch nebo člen org. skupiny.', sazba:'1–6 let'}
+    ]
+  },
+  { par:'§ 337', num:337, name:'Maření výkonu úředního rozhodnutí', kategorie:'Trestné činy proti pořádku',
+    odstavce:[
+      {od:'1', text:'Kdo maří nebo ztěžuje výkon rozhodnutí soudu nebo jiného orgánu veřejné moci.', sazba:'až 3 roky'},
+      {od:'2', text:'Větší škoda nebo člen org. skupiny.', sazba:'6 měs.–5 let'}
+    ]
+  },
+  { par:'§ 345', num:345, name:'Křivé obvinění', kategorie:'Trestné činy proti výkonu pravomoci',
+    odstavce:[
+      {od:'1', text:'Kdo jiného lživě obviní z trestného činu v úmyslu přivodit jeho trestní stíhání.', sazba:'až 2 roky'},
+      {od:'2', text:'Tiskem, rozhlasem, TV nebo veřejnou počítačovou sítí.', sazba:'6 měs.–3 roky'},
+      {od:'3', text:'Způsobí-li vážnou újmu nebo značnou škodu.', sazba:'1–5 let'}
+    ]
+  },
+  { par:'§ 346', num:346, name:'Křivá výpověď a nepravdivý znalecký posudek', kategorie:'Trestné činy proti výkonu pravomoci',
+    odstavce:[
+      {od:'1', text:'Kdo jako svědek nebo znalec před soudem učiní nepravdivou výpověď nebo posudek o okolnosti podstatné pro rozhodnutí.', sazba:'1–5 let'},
+      {od:'2', text:'Způsobí-li vážnou újmu, značnou škodu nebo jiný zvlášť závažný následek.', sazba:'2–8 let'}
+    ]
+  },
+  { par:'§ 348', num:348, name:'Padělání a pozměnění veřejné listiny', kategorie:'Trestné činy proti pořádku',
+    odstavce:[
+      {od:'1', text:'Kdo padělá veřejnou listinu nebo podstatně změní její obsah, aby jí bylo užito jako pravé.', sazba:'až 3 roky'},
+      {od:'2', text:'Člen org. skupiny nebo úřední osoba.', sazba:'1–5 let'},
+      {od:'3', text:'Těžká újma na právech nebo značná škoda.', sazba:'3–8 let'}
+    ]
+  },
+  { par:'§ 353', num:353, name:'Nebezpečné vyhrožování', kategorie:'Trestné činy proti svobodě',
+    odstavce:[
+      {od:'1', text:'Kdo jinému vyhrožuje usmrcením, těžkou újmou na zdraví nebo jinou těžkou újmou takovým způsobem, že to může vzbudit důvodnou obavu.', sazba:'až 1 rok'},
+      {od:'2', text:'Na dvou nebo více osobách, opětovně nebo vůči dítěti.', sazba:'až 3 roky'}
+    ]
+  },
+  { par:'§ 354', num:354, name:'Nebezpečné pronásledování (stalking)', kategorie:'Trestné činy proti svobodě',
+    odstavce:[
+      {od:'1', text:'Kdo jiného dlouhodobě pronásleduje vyhrožováním, vyhledáváním jeho blízkosti, sledováním, kontaktováním nebo zneužíváním jeho osobních údajů, a to způsobem způsobilým vzbudit důvodnou obavu.', sazba:'až 1 rok'},
+      {od:'2', text:'Vůči dítěti nebo těhotné ženě.', sazba:'až 3 roky'}
+    ]
+  },
+  { par:'§ 358', num:358, name:'Výtržnictví', kategorie:'Trestné činy hrubě narušující soužití',
+    odstavce:[
+      {od:'1', text:'Kdo se dopustí veřejně nebo na místě veřejnosti přístupném hrubé neslušnosti nebo výtržnosti tím, že napadne jiného nebo hrubým způsobem ruší průběh organizovaného shromáždění.', sazba:'až 2 roky'},
+      {od:'2', text:'Člen org. skupiny nebo opětovně.', sazba:'6 měs.–3 roky'}
+    ]
+  },
+  { par:'§ 364', num:364, name:'Opilství', kategorie:'Trestné činy obecně nebezpečné',
+    odstavce:[
+      {od:'1', text:'Kdo se požitím nebo aplikací návykové látky přivede do stavu nepříčetnosti, v němž se dopustí činu jinak trestného.', sazba:'až 3 roky'}
+    ]
+  }
 ];
 
+// ===== PARAGRAFY — FUNKCE =====
 function renderParagraphs() {
-  renderParagraphList(PARAGRAPHS);
+  searchParagraphs();
 }
 
 function searchParagraphs() {
-  const q = document.getElementById('paragraphSearch').value.toLowerCase();
-  if (!q) { renderParagraphList(PARAGRAPHS); return; }
-  const filtered = PARAGRAPHS.filter(p => 
-    p.par.toLowerCase().includes(q) ||
-    p.name.toLowerCase().includes(q) ||
-    p.znaky.toLowerCase().includes(q)
-  );
-  renderParagraphList(filtered);
+  const q = (document.getElementById('paragraphSearch')?.value || '').toLowerCase().trim();
+  let list = PARAGRAPHS_DB;
+  if (q) {
+    list = PARAGRAPHS_DB.filter(p =>
+      p.par.toLowerCase().includes(q) ||
+      p.name.toLowerCase().includes(q) ||
+      p.kategorie.toLowerCase().includes(q) ||
+      p.odstavce.some(o => o.text.toLowerCase().includes(q) || o.sazba.toLowerCase().includes(q))
+    );
+  }
+  renderParagraphList(list);
 }
 
 function renderParagraphList(list) {
   const container = document.getElementById('paragraphResults');
+  if (!container) return;
   if (list.length === 0) {
-    container.innerHTML = '<div style="color:var(--text3);font-size:13px;">Žádné výsledky</div>';
+    container.innerHTML = '<div style="color:var(--text3);font-size:13px;padding:16px;">Žádné výsledky pro vaše hledání</div>';
     return;
   }
-  container.innerHTML = list.map(p => `
-    <div class="docItem" style="margin-bottom:8px;">
-      <div style="flex-shrink:0;width:70px;font-weight:700;font-size:13px;color:var(--accent);">${p.par}</div>
-      <div style="flex:1">
-        <div class="docName">${p.name}</div>
-        <div class="docMeta">Sazba: ${p.sazba}</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:2px;">${p.znaky}</div>
-        ${p.notes ? `<div style="font-size:11px;color:var(--text3);margin-top:2px;">${p.notes}</div>` : ''}
-      </div>
+
+  // Group by kategorie
+  const groups = {};
+  list.forEach(p => {
+    if (!groups[p.kategorie]) groups[p.kategorie] = [];
+    groups[p.kategorie].push(p);
+  });
+
+  container.innerHTML = Object.entries(groups).map(([kat, pars]) => `
+    <div style="margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid var(--border);">${kat}</div>
+      ${pars.map(p => renderParagraphCard(p)).join('')}
     </div>
   `).join('');
 }
+
+function renderParagraphCard(p) {
+  const id = 'par-' + p.num;
+  return `
+    <div class="parCard" id="${id}">
+      <div class="parHeader" onclick="togglePar('${id}')">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="parNum">${p.par}</div>
+          <div>
+            <div class="parName">${p.name}</div>
+            <div class="parSazba">Sazba: ${p.odstavce[0]?.sazba || '—'}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="parOdstCount">${p.odstavce.length} odst.</span>
+          <span class="parArrow" id="arrow-${id}">▼</span>
+        </div>
+      </div>
+      <div class="parBody" id="body-${id}" style="display:none;">
+        ${p.odstavce.map(o => `
+          <div class="parOdst">
+            <div class="parOdstNum">odst. ${o.od}</div>
+            <div class="parOdstContent">
+              <div class="parOdstText">${o.text}</div>
+              <div class="parOdstSazba">⚖️ ${o.sazba}</div>
+            </div>
+          </div>
+        `).join('')}
+        <div style="padding:10px 16px;border-top:1px solid var(--border);">
+          <button class="btn btn-secondary btn-sm" onclick="useParagraph('${p.par}', '${p.name.replace(/'/g,"\\'")}')">
+            + Přidat k případu
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function togglePar(id) {
+  const body = document.getElementById('body-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  if (arrow) arrow.textContent = isOpen ? '▼' : '▲';
+}
+
+function useParagraph(par, name) {
+  // Store for use in case modal
+  window._selectedParagraph = par + ' — ' + name;
+  notify('Přidáno: ' + par + ' — otevřete případ nebo nový případ');
+}
+
+
 
 // ===== NOTES =====
 function saveNote() {
@@ -5263,47 +5674,6 @@ function renderStats() {
   ` || '<div style="color:var(--text3);font-size:13px;">Žádná data</div>';
 }
 
-// ===== EXTENDED PARAGRAPHS =====
-// Add more paragraphs to the existing list
-const EXTRA_PARAGRAPHS = [
-  { par: '§ 147', name: 'Těžká újma na zdraví z nedbalosti', sazba: 'až 4 roky', znaky: 'Nedbalostní způsobení těžké újmy na zdraví' },
-  { par: '§ 149', name: 'Mučení a nelidské zacházení', sazba: '3–10 let', znaky: 'Mučení nebo jiné nelidské zacházení' },
-  { par: '§ 163', name: 'Zbavení osobní svobody', sazba: '2–8 let', znaky: 'Protiprávní zbavení osobní svobody' },
-  { par: '§ 170', name: 'Omezování osobní svobody', sazba: 'až 2 roky', znaky: 'Bránění v užívání osobní svobody' },
-  { par: '§ 178', name: 'Porušení domovní svobody', sazba: 'až 2 roky', znaky: 'Neoprávněné vniknutí do obydlí' },
-  { par: '§ 182', name: 'Porušení tajemství zpráv', sazba: 'až 2 roky', znaky: 'Porušení listovního tajemství' },
-  { par: '§ 184', name: 'Pomluva', sazba: 'až 1 rok', znaky: 'Sdělení nepravdivého údaje způsobilého poškodit čest' },
-  { par: '§ 199', name: 'Týrání svěřené osoby', sazba: '1–5 let', znaky: 'Týrání osoby svěřené do péče' },
-  { par: '§ 201', name: 'Ohrožování výchovy dítěte', sazba: 'až 2 roky', znaky: 'Ohrožení rozumového, citového nebo mravního vývoje dítěte' },
-  { par: '§ 212', name: 'Pojistný podvod', sazba: 'až 2 roky (základní)', znaky: 'Nepravdivé údaje pro získání pojistného plnění' },
-  { par: '§ 219', name: 'Porušení povinnosti při správě cizího majetku z nedbalosti', sazba: 'až 1 rok', znaky: 'Nedbalostní způsobení škody na spravovaném majetku' },
-  { par: '§ 221', name: 'Poškození věřitele', sazba: 'až 2 roky', znaky: 'Zmaření uspokojení věřitele' },
-  { par: '§ 223', name: 'Zvýhodňování věřitele', sazba: 'až 2 roky', znaky: 'Zvýhodnění jednoho věřitele na úkor ostatních' },
-  { par: '§ 230', name: 'Neoprávněný přístup k počítačovému systému', sazba: 'až 2 roky', znaky: 'Neoprávněný přístup k chráněnému PC systému' },
-  { par: '§ 234', name: 'Neoprávněné nakládání s osobními údaji', sazba: 'až 3 roky', znaky: 'Neoprávněné zveřejnění nebo zpřístupnění osobních údajů' },
-  { par: '§ 241', name: 'Neodvedení daně', sazba: 'až 3 roky', znaky: 'Nesplnění povinnosti odvést daň' },
-  { par: '§ 247', name: 'Porušení povinnosti při provozování obchodního závodu', sazba: 'až 3 roky', znaky: 'Porušení povinností statutárního orgánu' },
-  { par: '§ 252', name: 'Předlužení', sazba: 'až 2 roky', znaky: 'Způsobení předlužení' },
-  { par: '§ 256', name: 'Poškozování spotřebitele', sazba: 'až 2 roky', znaky: 'Klamání spotřebitele' },
-  { par: '§ 272', name: 'Obecné ohrožení', sazba: '3–8 let', znaky: 'Způsobení obecného nebezpečí' },
-  { par: '§ 274', name: 'Ohrožení pod vlivem návykové látky', sazba: 'až 1 rok', znaky: 'Řízení vozidla pod vlivem alkoholu/drog' },
-  { par: '§ 290', name: 'Šíření toxikomanie', sazba: 'až 2 roky', znaky: 'Navádění ke zneužívání OPL' },
-  { par: '§ 300', name: 'Padělání a pozměnění peněz', sazba: '2–8 let', znaky: 'Padělání platidel' },
-  { par: '§ 310', name: 'Vlastizrada', sazba: '12–20 let', znaky: 'Jednání směřující k rozbití státu' },
-  { par: '§ 314', name: 'Terorismus', sazba: '12–20 let', znaky: 'Teroristický útok' },
-  { par: '§ 351', name: 'Schvalování trestného činu', sazba: 'až 1 rok', znaky: 'Veřejné schvalování trestného činu' },
-  { par: '§ 364', name: 'Opilství', sazba: 'až 3 roky', znaky: 'Přivedení se do stavu nepříčetnosti' },
-  { par: '§ 399', name: 'Mučení a nelidské zacházení (vojenské)', sazba: '3–12 let', znaky: 'Mučení v průběhu konfliktu' },
-];
-
-// Merge into PARAGRAPHS at startup
-PARAGRAPHS.push(...EXTRA_PARAGRAPHS);
-PARAGRAPHS.sort((a,b) => {
-  const na = parseInt(a.par.replace('§ ',''));
-  const nb = parseInt(b.par.replace('§ ',''));
-  return na - nb;
-});
-
 // ===== ARCHIVE ENHANCEMENTS =====
 function renderArchive() {
   const container = document.getElementById('archiveList');
@@ -5692,6 +6062,111 @@ function saveCustody() {
 }
 
 // Document index is built into buildPrompt directly
+
+// ===== VÝBĚR PARAGRAFU PRO PŘÍPAD =====
+let _casCharges = [];
+
+function openParSelector() {
+  const modal = document.createElement('div');
+  modal.className = 'modalOverlay open';
+  modal.innerHTML = `
+    <div class="modal" style="max-width:700px">
+      <div class="modalHeader">
+        <div class="modalTitle">📚 Vybrat paragraf TZ</div>
+        <button class="modalClose" onclick="this.closest('.modalOverlay').remove()">✕</button>
+      </div>
+      <div class="modalBody">
+        <input type="text" class="formInput" id="parSelectorSearch" placeholder="Hledat... (§ 205, krádež, podvod...)"
+          oninput="renderParSelectorList(this.value)" style="margin-bottom:12px;">
+        <div id="parSelectorList" style="max-height:400px;overflow-y:auto;"></div>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  renderParSelectorList('');
+}
+
+function renderParSelectorList(q) {
+  const container = document.getElementById('parSelectorList');
+  if (!container) return;
+  const ql = (q||'').toLowerCase();
+  let list = PARAGRAPHS_DB;
+  if (ql) list = PARAGRAPHS_DB.filter(p =>
+    p.par.toLowerCase().includes(ql) ||
+    p.name.toLowerCase().includes(ql) ||
+    p.kategorie.toLowerCase().includes(ql)
+  );
+
+  container.innerHTML = list.map(p => `
+    <div style="border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden;">
+      <div style="padding:10px 14px;background:var(--bg2);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <span style="font-family:monospace;font-weight:700;color:var(--accent);font-size:13px;">${p.par}</span>
+          <span style="font-weight:600;font-size:13px;">${p.name}</span>
+          <span style="font-size:11px;color:var(--text3);margin-left:auto;">${p.kategorie}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          ${p.odstavce.map(o => `
+            <button onclick="selectParOdst('${p.par}','${p.name.replace(/'/g,"\\'")}','${o.od}','${o.sazba.replace(/'/g,"\\'")}', this)"
+              style="padding:3px 10px;border-radius:4px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:11px;font-weight:600;transition:all 0.15s;"
+              onmouseover="this.style.background='var(--accent)';this.style.color='white'"
+              onmouseout="this.style.background='var(--card)';this.style.color=''">
+              odst. ${o.od} — ${o.sazba}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectParOdst(par, name, odst, sazba, btn) {
+  const chargeStr = `${par} odst. ${odst} — ${name} (${sazba})`;
+  
+  // Add to list
+  if (!_casCharges.find(c => c === chargeStr)) {
+    _casCharges.push(chargeStr);
+  }
+  
+  // Update input
+  const input = document.getElementById('cas-charge');
+  if (input) input.value = _casCharges[0];
+  
+  // Update selected tags
+  renderSelectedParagraphs();
+  
+  // Visual feedback
+  btn.style.background = 'var(--green)';
+  btn.style.color = 'white';
+  btn.style.borderColor = 'var(--green)';
+  
+  // Close modal after short delay
+  setTimeout(() => {
+    document.querySelectorAll('.modalOverlay').forEach(m => {
+      if (m.querySelector('#parSelectorList')) m.remove();
+    });
+  }, 400);
+  
+  notify(`Přidáno: ${par} odst. ${odst}`);
+}
+
+function renderSelectedParagraphs() {
+  const container = document.getElementById('selectedParagraphs');
+  if (!container) return;
+  container.innerHTML = _casCharges.map((c, i) => `
+    <span style="display:inline-flex;align-items:center;gap:4px;background:var(--accent);color:white;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;">
+      ${c}
+      <span onclick="_casCharges.splice(${i},1);renderSelectedParagraphs();updateChargeInput()" style="cursor:pointer;opacity:0.7;margin-left:2px;">✕</span>
+    </span>
+  `).join('');
+}
+
+function updateChargeInput() {
+  const input = document.getElementById('cas-charge');
+  if (input) input.value = _casCharges.join('; ');
+}
+
+// Reset charges when modal opens
+// (integrated into main openNewCaseModal)
 
 // ===== KEYBOARD SHORTCUTS =====
 document.addEventListener('keydown', e => {
