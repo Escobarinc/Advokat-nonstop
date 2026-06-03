@@ -43,7 +43,7 @@ body {
 /* ===== LOGIN ===== */
 #loginScreen {
   min-height: 100vh;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #2C3E2D 0%, #1a241a 100%);
@@ -982,49 +982,113 @@ body.dark {
 
     <!-- ANALYSIS -->
     <div class="page" id="page-analysis">
-      <div class="grid2">
+
+      <div class="grid2" style="gap:20px;">
+        <!-- LEFT: SPIS -->
         <div>
+          <div class="card mb16" style="border-top:3px solid var(--accent);">
+            <div class="cardTitle">📁 1. Vyberte případ</div>
+            <select class="formSelect" id="analysisCase" onchange="loadCaseForAnalysis()">
+              <option value="">-- Vyberte případ --</option>
+            </select>
+            <div id="caseDataPreview"></div>
+          </div>
+
           <div class="card mb16">
-            <div class="cardTitle">📁 Vybrat případ pro analýzu</div>
-            <div class="formGroup">
-              <select class="formSelect" id="analysisCase" onchange="loadCaseForAnalysis()">
-                <option value="">-- Vyberte případ --</option>
-              </select>
+            <div class="flexBetween mb8">
+              <div class="cardTitle" style="margin:0;">📄 2. Dokumenty ve spisu</div>
+              <button class="btn btn-primary btn-sm" id="addDocToCase" onclick="openAddDocForAnalysis()" style="display:none;">+ Přidat</button>
             </div>
-            <div id="caseDataPreview" style="font-size:12px;color:var(--text2);"></div>
+            <div id="analysisDocs">
+              <div style="color:var(--text3);font-size:12px;">Nejprve vyberte případ</div>
+            </div>
+
+            <!-- Quick upload -->
+            <div id="quickUploadSection" style="display:none;margin-top:16px;padding-top:16px;border-top:2px dashed var(--border);">
+              <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;">
+                📋 Rychlé vložení textu dokumentu
+              </div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:10px;background:var(--bg2);padding:10px;border-radius:8px;">
+                💡 <strong>Jak na to:</strong> Otevřete PDF v prohlížeči nebo Acrobatu → Ctrl+A → Ctrl+C → vložte sem. Nebo přímo napište obsah dokumentu.
+              </div>
+              <div class="formGroup">
+                <label class="formLabel">Typ dokumentu</label>
+                <select class="formSelect" id="quickDocType">
+                  <option>Obžaloba</option>
+                  <option>Usnesení o zahájení trestního stíhání</option>
+                  <option>Usnesení o obvinění</option>
+                  <option>Policejní protokol — výslech obviněného</option>
+                  <option>Policejní protokol — výslech svědka</option>
+                  <option>Policejní protokol — ohledání místa činu</option>
+                  <option>Policejní protokol — domovní prohlídka</option>
+                  <option>Znalecký posudek</option>
+                  <option>Lékařská zpráva</option>
+                  <option>Rozsudek</option>
+                  <option>Odvolání</option>
+                  <option>Jiný dokument</option>
+                </select>
+              </div>
+              <div class="formGroup">
+                <label class="formLabel">Název (volitelné)</label>
+                <input type="text" class="formInput" id="quickDocName" placeholder="Např. Výslech Jana Nováka 12.3.2024">
+              </div>
+              <div class="formGroup">
+                <label class="formLabel">Text dokumentu *</label>
+                <textarea class="formTextarea" id="quickDocContent" style="min-height:160px;font-size:13px;" 
+                  placeholder="Vložte zkopírovaný text dokumentu sem...&#10;&#10;Čím více textu vložíte, tím přesnější bude analýza.&#10;&#10;Můžete vložit celou obžalobu, výpověď svědka, znalecký posudek atd."></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="quickAddDoc()">📄 Přidat do spisu a analyzovat</button>
+            </div>
           </div>
 
           <div class="card">
-            <div class="cardTitle">🤖 Katalog analýz</div>
+            <div class="cardTitle">🤖 3. Co chcete analyzovat?</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">
+              Klikněte na typ analýzy — Claude přečte celý spis a provede analýzu.
+            </div>
             <div class="analysisCats" id="analysisCatalog"></div>
           </div>
         </div>
 
+        <!-- RIGHT: PROMPT + VÝSLEDEK -->
         <div>
-          <div class="card mb16">
-            <div class="cardTitle">📋 Vygenerovaný prompt</div>
-            <div class="promptBox" id="promptBox">Vyberte případ a typ analýzy...</div>
-            <div class="flexGap8">
+          <div class="card mb16" style="border-top:3px solid var(--accent);">
+            <div class="flexBetween mb8">
+              <div class="cardTitle" style="margin:0;">📋 4. Vygenerovaný prompt pro Claude AI</div>
+            </div>
+            <div id="selectedAnalysisLabel" style="display:none;background:var(--accent);color:white;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:10px;"></div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">
+              Tento prompt obsahuje <strong>celý spis</strong> + instrukci pro analýzu. Zkopírujte a vložte do 
+              <a href="https://claude.ai" target="_blank" style="color:var(--accent);">claude.ai</a>.
+            </div>
+            <div class="promptBox" id="promptBox" style="min-height:200px;">Vyberte případ a typ analýzy...</div>
+            <div id="promptStats" style="font-size:11px;color:var(--text3);margin:6px 0;"></div>
+            <div class="flexGap8" style="margin-top:10px;">
               <button class="btn btn-primary" onclick="copyPrompt()">📋 Kopírovat prompt</button>
+              <button class="btn btn-gold" onclick="openClaudeWithPrompt()">🚀 Otevřít Claude AI</button>
               <button class="btn btn-secondary" onclick="clearPrompt()">✕ Vymazat</button>
             </div>
           </div>
 
-          <div class="card">
-            <div class="cardTitle">💾 Výsledek analýzy</div>
-            <textarea class="formTextarea" id="analysisResult" style="min-height:200px;" placeholder="Vložte sem výsledek z Claude AI..."></textarea>
-            <div class="flexGap8" style="margin-top:8px;">
-              <button class="btn btn-primary" onclick="saveAnalysis()">💾 Uložit analýzu</button>
+          <div class="card mb16">
+            <div class="cardTitle">💾 5. Vložte výsledek z Claude AI</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">
+              Po analýze v Claude AI zkopírujte výsledek a vložte sem pro uložení do spisu.
+            </div>
+            <textarea class="formTextarea" id="analysisResult" style="min-height:250px;font-size:13px;" 
+              placeholder="Vložte sem výsledek analýzy z Claude AI...&#10;&#10;Výsledek se uloží do spisu a bude dostupný v historii analýz."></textarea>
+            <div class="flexGap8" style="margin-top:10px;">
+              <button class="btn btn-primary" onclick="saveAnalysis()">💾 Uložit do spisu</button>
               <button class="btn btn-gold" onclick="exportAnalysisPDF()">📄 Export PDF</button>
             </div>
           </div>
 
-          <div class="card" style="margin-top:16px;">
-            <div class="cardTitle">📜 Historie analýz</div>
-            <div class="flexGap8" style="margin-bottom:10px;">
-              <button class="btn btn-secondary btn-sm" onclick="openAnalysisComparison()">⚖️ Porovnat dvě analýzy</button>
+          <div class="card">
+            <div class="flexBetween mb12">
+              <div class="cardTitle" style="margin:0;">📜 Historie analýz tohoto případu</div>
+              <button class="btn btn-secondary btn-sm" onclick="openAnalysisComparison()">⚖️ Porovnat dvě</button>
             </div>
-            <div id="analysisHistory" style="max-height:300px;overflow-y:auto;"></div>
+            <div id="analysisHistory" style="max-height:320px;overflow-y:auto;"></div>
           </div>
         </div>
       </div>
@@ -1179,9 +1243,10 @@ body.dark {
             </div>
             <div class="formGroup">
               <label class="formLabel">PIN pro důvěrné sekce</label>
-              <button class="btn btn-secondary btn-sm" onclick="setupPIN()">${DB.settings?.pin ? '🔒 Změnit PIN' : '🔓 Nastavit PIN'}</button>
+              <button class="btn btn-secondary btn-sm" id="pin-btn" onclick="setupPIN()">${DB.settings?.pin ? '🔒 Změnit PIN (nastaven)' : '🔓 Nastavit PIN'}</button>
             </div>
             <button class="btn btn-primary" onclick="saveSettings()">💾 Uložit nastavení</button>
+            <button class="btn btn-secondary" onclick="toggleFullscreen()" style="margin-top:8px;">⛶ Fullscreen (F11)</button>
           </div>
 
           <div class="card mb16">
@@ -1609,12 +1674,25 @@ function init() {
     } catch(e) {}
   }
   
-  // Check saved session
-  const savedUser = sessionStorage.getItem('currentUser');
-  if (savedUser) {
-    currentUser = JSON.parse(savedUser);
-    showApp();
-  }
+  // Check saved session (with 8-hour expiry)
+  try {
+    const savedSession = localStorage.getItem('nonstopSession');
+    if (savedSession) {
+      const session = JSON.parse(savedSession);
+      const age = Date.now() - (session.timestamp || 0);
+      if (age < 8 * 60 * 60 * 1000) { // 8 hours
+        currentUser = session.user;
+        showApp();
+        return;
+      } else {
+        localStorage.removeItem('nonstopSession');
+      }
+    }
+  } catch(e) {}
+  
+  // Show login
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
 }
 
 function save() {
@@ -1632,23 +1710,29 @@ function doLogin() {
   const user = DB.users.find(x => x.username === u && x.password === p);
   if (user) {
     currentUser = user;
-    sessionStorage.setItem('currentUser', JSON.stringify(user));
+    localStorage.setItem('nonstopSession', JSON.stringify({ user, timestamp: Date.now() }));
     document.getElementById('loginError').classList.add('hidden');
     showApp();
   } else {
     document.getElementById('loginError').classList.remove('hidden');
+    document.getElementById('loginPass').value = '';
   }
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') doLogin();
+  if (e.key === 'Enter') {
+    const loginVisible = document.getElementById('loginScreen').style.display !== 'none';
+    if (loginVisible) doLogin();
+  }
 });
 
 function doLogout() {
   currentUser = null;
-  sessionStorage.removeItem('currentUser');
+  localStorage.removeItem('nonstopSession');
   document.getElementById('app').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
   clearTimeout(inactivityTimer);
 }
 
@@ -1891,6 +1975,9 @@ function renderClients(searchOverride) {
     );
   }
 
+  // Sort: pinned first, then by name
+  clients.sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0) || (a.first+a.last).localeCompare(b.first+b.last, 'cs'));
+
   if (clients.length === 0) {
     grid.innerHTML = '<div class="emptyState"><div class="icon">👤</div><p>Žádní klienti</p></div>';
     return;
@@ -1903,7 +1990,7 @@ function renderClients(searchOverride) {
       <div class="clientCardHeader">
         <div class="clientAvatar">${c.photo ? `<img src="${c.photo}">` : c.first[0].toUpperCase()}</div>
         <div style="flex:1">
-          <div class="clientName">${c.first} ${c.last}</div>
+          <div class="clientName">${c.pinned ? '📌 ' : ''}${c.first} ${c.last}</div>
           <div class="clientMeta">${c.phone || 'Bez telefonu'}</div>
         </div>
         ${urgentDL > 0 ? '<span style="color:var(--red);animation:pulse 1s infinite;font-size:18px;">🔴</span>' : ''}
@@ -1999,6 +2086,7 @@ function renderClientTab() {
           <button class="btn btn-secondary btn-sm" onclick="openConsent('${c.id}')">📋 Souhlas s obhajobou ${c.consentStatus==='signed'?'✅':c.consentStatus==='pending'?'⏳':''}</button>
           <button class="btn btn-secondary btn-sm" onclick="openCriminalRecord('${c.id}')">📜 Rejstřík trestů ${c.criminalRecord?.status==='clean'?'✅':c.criminalRecord?.status==='records'?'⚠️':''}</button>
           <button class="btn btn-secondary btn-sm" onclick="openClientLinking('${c.id}')">🔗 Spolupachatelé ${(c.linkedClients||[]).length>0?'('+c.linkedClients.length+')':''}</button>
+          <button class="btn btn-${c.pinned?'primary':'secondary'} btn-sm" onclick="togglePinClient('${c.id}')">📌 ${c.pinned?'Odepnout':'Připnout'}</button>
           <button class="btn btn-secondary btn-sm" onclick="editClient('${c.id}')">✏️ Upravit</button>
         </div>
         ${c.consentStatus ? `<div style="margin-top:10px;font-size:12px;color:var(--text2);">Souhlas: <strong>${c.consentStatus==='signed'?'Podepsáno ✅':c.consentStatus==='pending'?'Čeká ⏳':'Odvoláno ❌'}</strong>${c.consentDate?' — '+formatDate(c.consentDate):''}</div>` : ''}
@@ -2286,12 +2374,12 @@ function renderCaseTab(tab) {
       ${docs.length === 0 ? '<div class="emptyState"><div class="icon">📄</div><p>Žádné dokumenty</p></div>' :
         docs.map((d,i) => `
           <div class="docItem">
-            <div class="docIcon">${d.star==='1'?'⭐':'📄'}</div>
+            <div class="docIcon" style="font-size:12px;font-weight:700;color:var(--accent);background:var(--bg2);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;">D${i+1}</div>
             <div style="flex:1">
               <div class="docName">${d.name} ${d.star==='1'?'⭐':''}</div>
               <div class="docMeta">${d.dtype} | ${formatDate(d.date)}</div>
               ${d.note ? `<div class="docMeta">📝 ${d.note}</div>` : ''}
-              ${d.content ? `<div style="font-size:11px;color:var(--text3);margin-top:4px;max-height:40px;overflow:hidden;">${d.content.substring(0,150)}...</div>` : ''}
+              ${d.content ? `<div style="font-size:11px;color:var(--text3);margin-top:4px;max-height:40px;overflow:hidden;">${d.content.substring(0,150)}...</div>` : '<div style="font-size:11px;color:var(--orange);">⚠️ Bez textu — nelze analyzovat</div>'}
             </div>
             <div class="flexGap8">
               <button class="btn btn-secondary btn-sm" onclick="editDocument(${i})">✏️</button>
@@ -2361,10 +2449,20 @@ function renderCaseTab(tab) {
           <textarea class="formTextarea" id="cus-notes">${cas.custodyNotes||''}</textarea>
         </div>
         <button class="btn btn-primary btn-sm" onclick="saveCustody()">💾 Uložit</button>
-        ${cas.custodyStart ? `<div class="alertBanner" style="margin-top:16px;">
-          <span>⏱️</span>
-          <div>Vazba trvá od ${formatDate(cas.custodyStart)} — <strong>${Math.floor((new Date()-new Date(cas.custodyStart))/86400000)} dní</strong></div>
-        </div>` : ''}
+        ${cas.custodyStart ? (() => {
+          const w = getCustodyWarning(cas);
+          const color = w.percent >= 90 ? 'var(--red)' : w.percent >= 70 ? 'var(--orange)' : 'var(--green)';
+          return `<div class="alertBanner" style="margin-top:16px;border-color:${color};background:${w.percent>=90?'#FFEBEE':w.percent>=70?'#FFF3E0':'#E8F5E9'};">
+            <span style="font-size:20px;">${w.percent>=90?'🔴':w.percent>=70?'🟠':'🟢'}</span>
+            <div style="flex:1">
+              <div style="font-weight:600;">Vazba trvá ${w.days} dní z max. ${w.maxDays} dní (§ 72 TŘ)</div>
+              <div style="font-size:12px;">Zbývá: <strong>${w.remaining} dní</strong> | Využito: ${w.percent}%</div>
+              <div style="margin-top:6px;height:8px;background:#ddd;border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:${Math.min(w.percent,100)}%;background:${color};border-radius:4px;transition:width 0.5s;"></div>
+              </div>
+            </div>
+          </div>`;
+        })() : ''}
       </div>
     `;
   } else if (tab === 'seized') {
@@ -2520,14 +2618,7 @@ function switchToAnalysis(caseId) {
   }, 50);
 }
 
-function saveCustody() {
-  const cas = DB.cases.find(x => x.id === currentCaseId);
-  cas.custodyStart = document.getElementById('cus-start').value;
-  cas.custodyReason = document.getElementById('cus-reason').value;
-  cas.custodyNotes = document.getElementById('cus-notes').value;
-  save();
-  notify('Vazba uložena');
-}
+// saveCustody moved below
 
 function saveSeized() {
   const cas = DB.cases.find(x => x.id === currentCaseId);
@@ -2902,7 +2993,17 @@ function renderAnalysisPage() {
   // Populate case selector
   const sel = document.getElementById('analysisCase');
   sel.innerHTML = '<option value="">-- Vyberte případ --</option>' +
-    DB.cases.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    DB.cases.filter(c => c.status !== 'done').map(c => {
+      const client = DB.clients.find(x => x.id === c.clientId);
+      const docs = DB.documents.filter(d => d.caseId === c.id).length;
+      return `<option value="${c.id}">${c.name}${client?' — '+client.first+' '+client.last:''} (${docs} dok.)</option>`;
+    }).join('');
+  
+  // Initialize docs container
+  const docsContainer = document.getElementById('analysisDocs');
+  if (docsContainer && !currentCaseId) {
+    docsContainer.innerHTML = '<div style="color:var(--text3);font-size:12px;padding:8px 0;">Vyberte případ výše</div>';
+  }
   
   // If we came from a case
   if (currentCaseId) {
@@ -2939,32 +3040,194 @@ function toggleCat(idx) {
 
 function loadCaseForAnalysis() {
   const caseId = document.getElementById('analysisCase').value;
-  if (!caseId) return;
-  
+  const preview = document.getElementById('caseDataPreview');
+  const addBtn = document.getElementById('addDocToCase');
+  const quickSection = document.getElementById('quickUploadSection');
+  const docsContainer = document.getElementById('analysisDocs');
+
+  if (!caseId) {
+    if (preview) preview.innerHTML = '';
+    if (addBtn) addBtn.style.display = 'none';
+    if (quickSection) quickSection.style.display = 'none';
+    if (docsContainer) docsContainer.innerHTML = '<div style="color:var(--text3);font-size:12px;">Nejprve vyberte případ výše</div>';
+    return;
+  }
+
   const cas = DB.cases.find(c => c.id === caseId);
   const client = DB.clients.find(c => c.id === cas?.clientId);
   const docs = DB.documents.filter(d => d.caseId === caseId);
   const persons = DB.persons.filter(p => p.caseId === caseId);
   const hearings = DB.hearings.filter(h => h.caseId === caseId);
-  
-  document.getElementById('caseDataPreview').innerHTML = `
-    <div style="margin-top:8px;padding:8px;background:var(--bg2);border-radius:8px;">
-      📁 ${cas.name} | 👤 ${client?.first||''} ${client?.last||''}<br>
-      📄 ${docs.length} dokumentů | 👥 ${persons.length} osob | 🏛️ ${hearings.length} jednání
-    </div>
-  `;
-  
+  const interrogations = cas?.interrogations || [];
+  const docsWithText = docs.filter(d => d.content && d.content.trim().length > 0);
+  const totalChars = docs.reduce((s,d) => s + (d.content||'').length, 0);
+
+  if (preview) {
+    preview.innerHTML = `
+      <div style="background:var(--bg2);border-radius:8px;padding:10px;font-size:12px;margin-top:8px;">
+        <div style="font-weight:600;margin-bottom:6px;font-size:13px;">📁 ${cas.name}</div>
+        <div style="color:var(--text2);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <span>👤 ${client?.first||''} ${client?.last||''}</span>
+          <span>⚖️ ${cas.charge||'—'}</span>
+          <span>🏛️ ${cas.court||'—'}</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <span style="background:${docsWithText.length>0?'#E8F5E9':'#FFF3E0'};padding:2px 8px;border-radius:4px;font-weight:600;color:${docsWithText.length>0?'var(--green)':'var(--orange)'};">
+            📄 ${docsWithText.length}/${docs.length} dok. s textem
+          </span>
+          ${totalChars > 0 ? `<span style="color:var(--text3);">~${Math.round(totalChars/4)} slov</span>` : ''}
+          <span>👥 ${persons.length} osob | 🏛️ ${hearings.length} jednání | 🎙️ ${interrogations.length} výslechů</span>
+        </div>
+        ${docsWithText.length === 0 ? `<div style="color:var(--red);font-weight:600;margin-top:8px;font-size:12px;">
+          ⚠️ Žádné dokumenty s textem! Přidejte text dokumentů níže pro kvalitní analýzu.
+        </div>` : `<div style="color:var(--green);margin-top:6px;font-size:11px;">
+          ✅ Spis připraven k analýze — ${totalChars.toLocaleString('cs-CZ')} znaků textu
+        </div>`}
+      </div>`;
+  }
+
+  if (addBtn) addBtn.style.display = 'inline-flex';
+  if (quickSection) quickSection.style.display = 'block';
+
+  // Documents list with edit option
+  if (docsContainer) {
+    if (docs.length === 0) {
+      docsContainer.innerHTML = `<div style="color:var(--orange);font-size:12px;padding:8px;background:#FFF3E0;border-radius:8px;">
+        Žádné dokumenty — vložte text dokumentů níže ↓
+      </div>`;
+    } else {
+      docsContainer.innerHTML = docs.map((d,i) => {
+        const hasText = d.content && d.content.trim().length > 0;
+        const wordCount = hasText ? Math.round(d.content.length/4) : 0;
+        return `<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;margin-bottom:4px;background:${hasText?'var(--bg)':'#FFF3E0'};">
+          <span style="font-size:16px;">${d.star==='1'?'⭐':'📄'}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
+            <div style="font-size:11px;color:var(--text3);">${d.dtype} | ${formatDate(d.date)}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;background:${hasText?'#E8F5E9':'#FFEBEE'};color:${hasText?'var(--green)':'var(--red)'};">
+              ${hasText ? '✓ '+wordCount+' slov' : '✕ Bez textu'}
+            </div>
+          </div>
+          ${!hasText ? `<button class="btn btn-secondary btn-sm" onclick="editDocumentText('${d.id}')" style="font-size:10px;padding:3px 8px;">Přidat text</button>` : ''}
+        </div>`;
+      }).join('');
+    }
+  }
+
   renderAnalysisHistory();
+  currentCaseId = caseId;
 }
+
+function openAddDocForAnalysis() {
+  const caseId = document.getElementById('analysisCase').value;
+  if (!caseId) { notify('Nejprve vyberte případ'); return; }
+  currentCaseId = caseId;
+  openAddDocModal();
+}
+
 
 function selectAnalysis(type) {
   const caseId = document.getElementById('analysisCase').value;
   if (!caseId) { notify('Nejprve vyberte případ!'); return; }
-  
+
   selectedAnalysisType = type;
   const prompt = buildPrompt(caseId, type);
   document.getElementById('promptBox').textContent = prompt;
-  notify('Prompt vygenerován — zkopírujte a vložte do Claude AI');
+
+  // Show selected analysis label
+  const label = document.getElementById('selectedAnalysisLabel');
+  if (label) {
+    label.style.display = 'block';
+    label.textContent = '🤖 Vybraná analýza: ' + type;
+  }
+
+  // Show prompt stats
+  const stats = document.getElementById('promptStats');
+  if (stats) {
+    const chars = prompt.length;
+    const words = Math.round(chars / 4);
+    stats.textContent = `Délka promptu: ~${words.toLocaleString('cs-CZ')} slov | ${chars.toLocaleString('cs-CZ')} znaků`;
+  }
+
+  notify('Prompt připraven — zkopírujte a vložte do Claude AI');
+  // Scroll to prompt
+  document.getElementById('promptBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function openClaudeWithPrompt() {
+  const text = document.getElementById('promptBox').textContent;
+  if (text === 'Vyberte případ a typ analýzy...') { notify('Nejprve vyberte analýzu!'); return; }
+  navigator.clipboard.writeText(text).then(() => {
+    notify('Prompt zkopírován — otevírám Claude AI...');
+    setTimeout(() => window.open('https://claude.ai', '_blank'), 500);
+  });
+}
+
+function editDocumentText(docId) {
+  const doc = DB.documents.find(d => d.id === docId);
+  if (!doc) return;
+  const modal = document.createElement('div');
+  modal.className = 'modalOverlay open';
+  modal.innerHTML = `
+    <div class="modal" style="max-width:700px">
+      <div class="modalHeader">
+        <div class="modalTitle">✏️ Přidat text — ${doc.name}</div>
+        <button class="modalClose" onclick="this.closest('.modalOverlay').remove()">✕</button>
+      </div>
+      <div class="modalBody">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:10px;background:var(--bg2);padding:10px;border-radius:8px;">
+          💡 Zkopírujte text z PDF (Ctrl+A, Ctrl+C) a vložte sem. Čím více textu, tím lepší analýza.
+        </div>
+        <textarea class="formTextarea" id="edit-doc-text" style="min-height:300px;font-size:13px;" placeholder="Vložte text dokumentu...">${doc.content||''}</textarea>
+        <div class="flexGap8" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveDocumentText('${docId}', this)">💾 Uložit text</button>
+          <button class="btn btn-secondary" onclick="this.closest('.modalOverlay').remove()">Zrušit</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function saveDocumentText(docId, btn) {
+  const doc = DB.documents.find(d => d.id === docId);
+  if (!doc) return;
+  doc.content = document.getElementById('edit-doc-text').value;
+  save();
+  btn.closest('.modalOverlay').remove();
+  loadCaseForAnalysis();
+  notify('Text dokumentu uložen');
+}
+
+function quickAddDoc() {
+  const caseId = document.getElementById('analysisCase').value;
+  if (!caseId) { notify('Nejprve vyberte případ'); return; }
+
+  const content = document.getElementById('quickDocContent').value.trim();
+  const dtype = document.getElementById('quickDocType').value;
+  const name = document.getElementById('quickDocName').value.trim() || dtype + ' ' + new Date().toLocaleDateString('cs-CZ');
+
+  if (!content) { notify('Vložte text dokumentu'); return; }
+
+  DB.documents.push({
+    id: generateId(),
+    caseId,
+    name,
+    dtype,
+    date: new Date().toISOString().split('T')[0],
+    content,
+    note: '',
+    star: '0',
+    created: new Date().toISOString()
+  });
+  save();
+
+  document.getElementById('quickDocContent').value = '';
+  document.getElementById('quickDocName').value = '';
+
+  loadCaseForAnalysis();
+  notify(`✅ Dokument "${name}" přidán — ${Math.round(content.length/4)} slov`);
 }
 
 function buildPrompt(caseId, type) {
@@ -3362,7 +3625,7 @@ function deleteNote(id) {
 // ===== CONTACTS =====
 function saveContact() {
   const name = document.getElementById('con-name').value.trim();
-  if (!name) return;
+  if (!name) { notify('Vyplňte jméno'); return; }
   DB.contacts.push({
     id: generateId(),
     name,
@@ -3372,6 +3635,11 @@ function saveContact() {
     address: document.getElementById('con-address').value
   });
   save();
+  // Reset form
+  ['con-name','con-phone','con-email','con-address'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
   renderContacts();
   notify('Kontakt uložen');
 }
@@ -3425,12 +3693,15 @@ function renderSettings() {
   document.getElementById('set-theme').value = DB.settings.theme || 'light';
   const ab = document.getElementById('set-autobackup');
   if (ab) ab.value = DB.settings.autoBackupDays || 0;
+  // PIN button
+  const pinBtn = document.getElementById('pin-btn');
+  if (pinBtn) pinBtn.textContent = DB.settings.pin ? '🔒 Změnit PIN (nastaven)' : '🔓 Nastavit PIN';
   const ul = document.getElementById('usersList');
   if (ul) ul.innerHTML = DB.users.map(u => `
     <div class="docItem">
       <div class="userAvatar" style="background:var(--accent);color:white;width:32px;height:32px;font-size:12px;">${u.name[0]}</div>
       <div style="flex:1"><div class="docName">${u.name} (${u.username})</div><div class="docMeta">${u.role}</div></div>
-      ${u.id !== 1 ? `<button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id})">✕</button>` : ''}
+      ${u.id !== 1 ? `<button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id})">✕</button>` : '<span style="font-size:11px;color:var(--text3);">Admin</span>'}
     </div>
   `).join('');
 }
@@ -3512,44 +3783,115 @@ function importJSON(event) {
 }
 
 function exportFullPDF() {
-  let html = `<h1 style="font-family:serif;">Nonstop Advokát — Kartotéka</h1>
-  <p>Exportováno: ${new Date().toLocaleString('cs-CZ')}</p>
-  <p>Celkem klientů: ${DB.clients.length} | Případů: ${DB.cases.length}</p>
-  <hr>`;
-  
-  DB.clients.forEach(c => {
+  const statusMap = {prep:'Přípravné řízení',charge:'Obžaloba',court:'Před soudem',appeal:'Odvolání',done:'Pravomocně skončeno'};
+  const tagMap = {active:'Aktivní', urgent:'Urgentní', archive:'Archiv'};
+
+  let html = `
+    <div style="text-align:center;margin-bottom:32px;">
+      <h1 style="font-size:28px;color:#2C3E2D;">⚖ Nonstop Advokát</h1>
+      <h2 style="font-size:18px;color:#666;font-weight:normal;">Kompletní kartotéka</h2>
+      <p style="color:#888;font-size:12px;">Exportováno: ${new Date().toLocaleString('cs-CZ')} | Klientů: ${DB.clients.length} | Případů: ${DB.cases.length} | Analýz: ${DB.analyses.length}</p>
+    </div>
+    <hr style="border:2px solid #2C3E2D;margin-bottom:24px;">
+  `;
+
+  DB.clients.forEach((c, ci) => {
     const cases = DB.cases.filter(x => x.clientId === c.id);
-    html += `<h2>${c.first} ${c.last}</h2>
-    <p>Tel: ${c.phone||'—'} | Email: ${c.email||'—'} | Adresa: ${c.address||'—'}</p>
-    <p>Status: ${c.tag}</p>`;
-    
-    cases.forEach(cas => {
+    const cr = c.criminalRecord;
+
+    html += `
+      <div style="page-break-inside:avoid;margin-bottom:24px;">
+        <h2 style="color:#2C3E2D;border-bottom:2px solid #2C3E2D;padding-bottom:6px;">
+          ${ci+1}. ${c.first} ${c.last}
+          <span style="font-size:12px;font-weight:normal;color:#666;margin-left:12px;">${tagMap[c.tag]||c.tag}</span>
+        </h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-bottom:12px;">
+          <div>📅 ${c.dob?formatDate(c.dob):'—'} | 🪪 ${c.idnum||'—'}</div>
+          <div>📞 ${c.phone||'—'} | ✉️ ${c.email||'—'}</div>
+          <div>📍 ${c.address||'—'}</div>
+          ${cr ? `<div>📋 RT: ${{clean:'Čistý ✅',records:'Se záznamy ⚠️',unknown:'Neznámý'}[cr.status]||'—'}</div>` : ''}
+        </div>
+        ${c.notes ? `<p style="font-size:12px;color:#666;font-style:italic;">${c.notes}</p>` : ''}
+      </div>
+    `;
+
+    cases.forEach((cas, cai) => {
       const docs = DB.documents.filter(d => d.caseId === cas.id);
-      const statusMap = {prep:'Přípravné řízení',charge:'Obžaloba',court:'Před soudem',appeal:'Odvolání',done:'Pravomocně skončeno'};
-      html += `<h3>Případ: ${cas.name}</h3>
-      <p>Status: ${statusMap[cas.status]} | Obvinění: ${cas.charge||'—'}</p>
-      <p>Soud: ${cas.court||'—'} | Soudce: ${cas.judge||'—'}</p>`;
-      
-      if (docs.length > 0) {
-        html += `<h4>Dokumenty (${docs.length}):</h4><ul>`;
-        docs.forEach(d => { html += `<li>${d.dtype}: ${d.name} (${formatDate(d.date)})</li>`; });
-        html += '</ul>';
-      }
-      
+      const persons = DB.persons.filter(p => p.caseId === cas.id);
+      const hearings = DB.hearings.filter(h => h.caseId === cas.id);
       const analyses = DB.analyses.filter(a => a.caseId === cas.id);
+      const interrogations = cas.interrogations || [];
+      const seized = cas.seized || [];
+
+      html += `
+        <div style="margin-left:16px;margin-bottom:20px;border-left:3px solid #4A6741;padding-left:16px;">
+          <h3 style="color:#2C3E2D;margin-bottom:6px;">${cai+1}. ${cas.name}</h3>
+          <div style="font-size:12px;color:#666;margin-bottom:8px;">
+            ${statusMap[cas.status]} | ⚖️ ${cas.charge||'—'} | 🏛️ ${cas.court||'—'} | Sp.zn. ${cas.ref||'—'}
+            ${cas.judge ? ` | Soudce: ${cas.judge}` : ''}${cas.prosecutor ? ` | SZ: ${cas.prosecutor}` : ''}
+          </div>
+          ${cas.desc ? `<p style="font-size:12px;margin-bottom:8px;">${cas.desc}</p>` : ''}
+          ${cas.custodyStart ? `<p style="font-size:12px;color:#c0392b;"><strong>⚖️ Vazba od ${formatDate(cas.custodyStart)}</strong> — ${cas.custodyReason||''}</p>` : ''}
+      `;
+
+      if (docs.length > 0) {
+        html += `<div style="margin-bottom:8px;"><strong style="font-size:12px;">📄 Dokumenty (${docs.length}):</strong><ul style="font-size:12px;margin:4px 0;">`;
+        docs.forEach(d => { html += `<li>${d.star==='1'?'⭐ ':''}<strong>${d.dtype}</strong>: ${d.name} (${formatDate(d.date)})${d.content?'<br><em style="color:#666;">'+d.content.substring(0,200)+'...</em>':''}</li>`; });
+        html += '</ul></div>';
+      }
+
+      if (persons.length > 0) {
+        html += `<div style="margin-bottom:8px;"><strong style="font-size:12px;">👥 Osoby:</strong><ul style="font-size:12px;margin:4px 0;">`;
+        persons.forEach(p => { html += `<li>${p.role}: <strong>${p.name}</strong>${p.damage?' | Škoda: '+parseFloat(p.damage).toLocaleString('cs-CZ')+' Kč':''}${p.notes?'<br><em>'+p.notes+'</em>':''}</li>`; });
+        html += '</ul></div>';
+      }
+
+      if (interrogations.length > 0) {
+        html += `<div style="margin-bottom:8px;"><strong style="font-size:12px;">🎙️ Výslechy (${interrogations.length}):</strong><ul style="font-size:12px;margin:4px 0;">`;
+        interrogations.forEach(inv => { html += `<li>${formatDate(inv.date)} | ${inv.place||''} | Vedl: ${inv.led||'—'}${inv.notes?'<br><em>'+inv.notes+'</em>':''}</li>`; });
+        html += '</ul></div>';
+      }
+
+      if (seized.length > 0) {
+        html += `<div style="margin-bottom:8px;"><strong style="font-size:12px;">💰 Zajištění:</strong><ul style="font-size:12px;margin:4px 0;">`;
+        seized.forEach(s => { html += `<li>${s.desc}: ${parseFloat(s.value||0).toLocaleString('cs-CZ')} Kč</li>`; });
+        html += '</ul></div>';
+      }
+
+      if (hearings.length > 0) {
+        html += `<div style="margin-bottom:8px;"><strong style="font-size:12px;">🏛️ Jednání (${hearings.length}):</strong><ul style="font-size:12px;margin:4px 0;">`;
+        hearings.forEach(h => { html += `<li>${formatDate(h.date)} ${h.time||''} | ${h.place||''} | ${h.result}${h.notes?'<br><em>'+h.notes+'</em>':''}</li>`; });
+        html += '</ul></div>';
+      }
+
       if (analyses.length > 0) {
-        html += `<h4>Analýzy (${analyses.length}):</h4>`;
+        html += `<div style="margin-bottom:8px;"><strong style="font-size:12px;">🤖 Analýzy (${analyses.length}):</strong>`;
         analyses.forEach(a => {
-          html += `<div style="border:1px solid #ccc;padding:10px;margin:5px 0;">
-          <strong>${a.type}</strong> — ${a.date}<br>
-          ${a.result.replace(/\n/g,'<br>')}
+          html += `<div style="border:1px solid #ccc;padding:10px;margin:6px 0;border-radius:4px;font-size:11px;">
+            <strong>${a.type}</strong> — ${a.date}${a.rating?' | '+'★'.repeat(a.rating):''}
+            <br><div style="margin-top:6px;white-space:pre-wrap;">${a.result.substring(0,800)}${a.result.length>800?'...':''}</div>
           </div>`;
         });
+        html += '</div>';
       }
+
+      html += `</div>`;
     });
-    html += '<hr>';
+
+    html += `<hr style="border:none;border-top:1px solid #ddd;margin:16px 0;">`;
   });
-  
+
+  // Finance summary
+  const totalRev = DB.finance.filter(f=>f.ftype==='honorar').reduce((s,f)=>s+parseFloat(f.amount||0),0);
+  const paidRev = DB.finance.filter(f=>f.ftype==='honorar'&&f.status==='paid').reduce((s,f)=>s+parseFloat(f.amount||0),0);
+  html += `
+    <h2 style="color:#2C3E2D;margin-top:24px;">💶 Finance — přehled</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <tr style="background:#2C3E2D;color:white;"><th style="padding:8px;text-align:left;">Celkem fakturováno</th><th style="padding:8px;text-align:left;">Zaplaceno</th><th style="padding:8px;text-align:left;">Nezaplaceno</th></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid #ddd;">${totalRev.toLocaleString('cs-CZ')} Kč</td><td style="padding:8px;border-bottom:1px solid #ddd;color:green;">${paidRev.toLocaleString('cs-CZ')} Kč</td><td style="padding:8px;border-bottom:1px solid #ddd;color:red;">${(totalRev-paidRev).toLocaleString('cs-CZ')} Kč</td></tr>
+    </table>
+  `;
+
   printWindow('Nonstop Advokát — Kompletní kartotéka', html);
 }
 
@@ -4350,24 +4692,24 @@ function renderTemplatesPage() {
         ${TEMPLATES.map((t, i) => `
           <div class="docItem" style="cursor:pointer" onclick="loadTemplate(${i})">
             <div class="docIcon">📄</div>
-            <div style="flex:1">
-              <div class="docName">${t.name}</div>
-            </div>
-            <button class="btn btn-primary btn-sm">Použít</button>
+            <div style="flex:1"><div class="docName">${t.name}</div></div>
+            <button class="btn btn-primary btn-sm" onclick="loadTemplate(${i})">Použít</button>
           </div>
         `).join('')}
-        <div style="margin-top:16px;">
+        <hr class="divider">
+        <div class="cardTitle" style="font-size:14px;">Vlastní šablony</div>
+        <div id="customTemplates"></div>
+        <div style="margin-top:12px;">
           <div class="formGroup">
-            <label class="formLabel">Vlastní šablona — název</label>
+            <label class="formLabel">Název</label>
             <input type="text" class="formInput" id="tpl-name" placeholder="Název šablony">
           </div>
           <div class="formGroup">
             <label class="formLabel">Obsah</label>
-            <textarea class="formTextarea" id="tpl-content" style="min-height:100px;"></textarea>
+            <textarea class="formTextarea" id="tpl-content" style="min-height:80px;"></textarea>
           </div>
           <button class="btn btn-secondary btn-sm" onclick="saveCustomTemplate()">➕ Uložit vlastní šablonu</button>
         </div>
-        <div id="customTemplates" style="margin-top:12px;"></div>
       </div>
       <div class="card">
         <div class="cardTitle">✏️ Editor podání</div>
@@ -4560,10 +4902,13 @@ let pinEnabled = false;
 let pinLocked = false;
 
 function setupPIN() {
-  const pin = prompt('Nastavte 4-místný PIN:');
+  const pin = prompt('Nastavte 4-místný PIN pro důvěrné sekce:');
+  if (pin === null) return;
   if (!pin || pin.length < 4) { notify('PIN musí mít alespoň 4 znaky'); return; }
   DB.settings.pin = pin;
   save();
+  const pinBtn = document.getElementById('pin-btn');
+  if (pinBtn) pinBtn.textContent = '🔒 Změnit PIN (nastaven)';
   notify('PIN nastaven');
 }
 
@@ -5253,11 +5598,110 @@ function loadExpertB() {
   document.getElementById('exp-text-b').textContent = d?.content || '— obsah není zadán —';
 }
 
+// ===== PŘIPNUTÍ KLIENTA (20) =====
+function togglePinClient(id) {
+  const c = DB.clients.find(x => x.id === id);
+  if (!c) return;
+  c.pinned = !c.pinned;
+  save();
+  renderClientDetail();
+  notify(c.pinned ? '📌 Klient připnut nahoře' : 'Klient odepnut');
+}
+
+// ===== ČÍSLOVÁNÍ DOKUMENTŮ / OZNAČENÍ DŮKAZŮ D1 D2 (82, 84) =====
+function renderDocumentsWithNumbers(caseId) {
+  const docs = DB.documents.filter(d => d.caseId === caseId);
+  return docs.map((d, i) => ({
+    ...d,
+    evidenceNum: `D${i+1}`,
+    pageNum: i + 1
+  }));
+}
+
+function getDocumentIndex(caseId) {
+  const docs = DB.documents.filter(d => d.caseId === caseId);
+  if (docs.length === 0) return 'Žádné dokumenty ve spisu.';
+  return docs.map((d, i) => `D${i+1}. [${d.dtype}] ${d.name} — ${formatDate(d.date)}`).join('\n');
+}
+
+// ===== VAZBA MAX DÉLKA § 72 TŘ (95) =====
+function getCustodyMaxDays(cas) {
+  // § 72 TŘ - maximální délka vazby dle fáze řízení
+  const statusMax = {
+    prep: 365,    // přípravné řízení max 1 rok
+    charge: 730,  // obžaloba max 2 roky  
+    court: 1095,  // před soudem max 3 roky
+    appeal: 1460, // odvolání max 4 roky
+    done: 0
+  };
+  return statusMax[cas.status] || 365;
+}
+
+function getCustodyWarning(cas) {
+  if (!cas.custodyStart) return null;
+  const days = Math.floor((new Date() - new Date(cas.custodyStart)) / 86400000);
+  const maxDays = getCustodyMaxDays(cas);
+  const remaining = maxDays - days;
+  const percent = Math.round(days / maxDays * 100);
+  return { days, maxDays, remaining, percent };
+}
+
+// Přidá automatickou lhůtu pro vazbu § 72 TŘ
+function addCustodyDeadline(cas) {
+  if (!cas.custodyStart) return;
+  const maxDays = getCustodyMaxDays(cas);
+  const endDate = new Date(cas.custodyStart);
+  endDate.setDate(endDate.getDate() + maxDays);
+  
+  // Zkontroluj jestli lhůta už existuje
+  const exists = DB.deadlines.find(d => d.caseId === cas.id && d.type === 'Vazba — maximální délka dle § 72 TŘ');
+  if (!exists) {
+    DB.deadlines.push({
+      id: generateId(),
+      caseName: cas.name,
+      caseId: cas.id,
+      type: 'Vazba — maximální délka dle § 72 TŘ',
+      date: endDate.toISOString().split('T')[0],
+      note: `Maximální délka vazby dle § 72 TŘ (${maxDays} dní)`
+    });
+    save();
+    updateDeadlineBadge();
+  }
+}
+
+// ===== FULLSCREEN REŽIM (196) =====
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+    notify('Fullscreen zapnut — Esc pro vypnutí');
+  } else {
+    document.exitFullscreen();
+    notify('Fullscreen vypnut');
+  }
+}
+
+// ===== VYLEPŠENÁ VAZBA — automatická lhůta =====
+const _origSaveCustody = saveCustody;
+function saveCustody() {
+  _origSaveCustody();
+  const cas = DB.cases.find(x => x.id === currentCaseId);
+  if (cas?.custodyStart) {
+    addCustodyDeadline(cas);
+    notify('Vazba uložena + automatická lhůta § 72 TŘ přidána');
+  }
+}
+
+// Document index is built into buildPrompt directly
+
 // ===== KEYBOARD SHORTCUTS =====
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
     e.preventDefault();
     document.getElementById('globalSearch').focus();
+  }
+  if (e.key === 'F11') {
+    e.preventDefault();
+    toggleFullscreen();
   }
 });
 
